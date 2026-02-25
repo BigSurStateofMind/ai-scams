@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Scams & Deepfake Awareness | Sam Stern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #2a3420;
+      --forest-mid: #3a4830;
+      --forest-light: #4a5840;
+      --lavender: #d4cce8;
+      --lavender-dim: #b8b0d0;
+      --cream: #f5f2ec;
+      --gold: #c9a84c;
+      --gold-dim: #a8883a;
+      --text-light: rgba(245,242,236,0.85);
+      --text-dim: rgba(245,242,236,0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--forest);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4vw;
+      background: rgba(42,52,32,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,242,236,0.08);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      border: 1px solid rgba(245,242,236,0.25);
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--cream);
+      border-color: rgba(245,242,236,0.6);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4vw 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(74,88,64,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,242,236,0.15), transparent);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--lavender);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--text-light);
+      max-width: 480px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--lavender);
+      color: var(--forest);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid rgba(245,242,236,0.3);
+      color: var(--text-light);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(245,242,236,0.7);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .hero-image-side {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      width: 90%;
+      max-width: 520px;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      display: block;
+      filter: sepia(0.15) brightness(0.9);
+    }
+
+    .hero-stat-badge {
+      position: absolute;
+      bottom: -2rem;
+      left: -3rem;
+      background: var(--forest-mid);
+      border: 1px solid rgba(245,242,236,0.12);
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--lavender);
+      line-height: 1;
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(245,242,236,0.1);
+      border-bottom: 1px solid rgba(245,242,236,0.1);
+    }
+
+    .stat-item {
+      padding: 3.5rem 4vw;
+      border-right: 1px solid rgba(245,242,236,0.1);
+      text-align: center;
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--lavender);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      line-height: 1.5;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+
+    /* SECTION */
+    section {
+      padding: 7rem 4vw;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--lavender);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      max-width: 640px;
+    }
+
+    /* ABOUT SECTION */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: start;
+    }
+
+    /* WHAT YOU'LL LEARN */
+    .learn-section {
+      background: var(--forest-mid);
+    }
+
+    .learn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 4rem;
+      border: 1px solid rgba(245,242,236,0.1);
+    }
+
+    .learn-item {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid rgba(245,242,236,0.1);
+      border-bottom: 1px solid rgba(245,242,236,0.1);
+      transition: background 0.3s ease;
+    }
+
+    .learn-item:nth-child(2n) { border-right: none; }
+    .learn-item:nth-last-child(-n+2) { border-bottom: none; }
+
+    .learn-item:hover {
+      background: rgba(245,242,236,0.04);
+    }
+
+    .learn-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: rgba(212,204,232,0.25);
+      display: block;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .learn-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--lavender);
+      margin-bottom: 0.75rem;
+      font-weight: 400;
+    }
+
+    .learn-body {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+
+    /* VIDEO SECTION */
+    .video-section {
+      background: var(--forest);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 3rem auto 0;
+      background: var(--forest-mid);
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+
+    /* TESTIMONIAL */
+    .testimonial-section {
+      background: var(--forest-light);
+      text-align: center;
+      padding: 6rem 4vw;
+    }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      color: var(--cream);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.5;
+    }
+
+    .testimonial-attribution {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* BOOKING SECTION */
+    .booking-section {
+      background: var(--forest-mid);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: start;
+    }
+
+    .booking-details {
+      margin-top: 2rem;
+    }
+
+    .booking-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(245,242,236,0.1);
+    }
+
+    .booking-row:first-child { border-top: 1px solid rgba(245,242,236,0.1); }
+
+    .booking-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .booking-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--lavender);
+    }
+
+    .booking-form-side {
+      padding-top: 1rem;
+    }
+
+    .booking-form-side .section-body {
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212,204,232,0.3);
+      padding-bottom: 0.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 4vw;
+      border-top: 1px solid rgba(245,242,236,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-image-side { display: none; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(245,242,236,0.1); }
+      .about-grid, .learn-grid, .booking-grid { grid-template-columns: 1fr; }
+      .learn-item:nth-child(2n) { border-right: 1px solid rgba(245,242,236,0.1); }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="https://samstern.life" class="nav-brand">Sam Stern | AI and Creativity</a>
+    <a href="mailto:samstern831@gmail.com" class="nav-link">Book This Talk</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">A one-hour talk for senior communities</p>
+      <h1 class="hero-title">AI Scams &<br><em>Deepfake</em><br>Awareness</h1>
+      <p class="hero-subtitle">AI-powered fraud is the fastest-growing threat to older adults. This talk explains what's happening — and what to do about it — with clarity, live demonstrations, and no fear-mongering.</p>
+      <div class="hero-cta-group">
+        <a href="mailto:samstern831@gmail.com" class="btn-primary">Book for Your Community</a>
+        <a href="https://youtu.be/2XDpH-6LYC4" target="_blank" class="btn-secondary">Watch the Class</a>
+      </div>
+    </div>
+    <div class="hero-image-side">
+      <div class="hero-image-wrapper">
+        <img src="https://images.squarespace-cdn.com/content/v1/placeholder" alt="Elder person at computer in warm light" onerror="this.style.display='none'">
+        <div class="hero-stat-badge">
+          <span class="hero-stat-number">2/5</span>
+          <span class="hero-stat-label">Seniors have been scammed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row reveal">
+    <div class="stat-item">
+      <span class="stat-number">$40B</span>
+      <p class="stat-desc">Projected AI-enabled fraud losses by 2027</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">3 sec</span>
+      <p class="stat-desc">Of audio needed to clone a person's voice</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">77%</span>
+      <p class="stat-desc">Of voice-clone scam targets report financial losses</p>
+    </div>
+  </div>
+
+  <!-- ABOUT THE TALK -->
+  <section>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="section-label">About the Talk</p>
+        <h2 class="section-title">The threat is real.<br><em>So is the defense.</em></h2>
+      </div>
+      <div class="reveal">
+        <p class="section-body">AI has given scammers an arsenal of new weapons — voice cloning, deepfakes, hyper-personalized phishing. Seniors are the primary target, not because they're naive, but because they're wealthy, trusting, and reachable.</p>
+        <br>
+        <p class="section-body">This one-hour class cuts through the noise. Participants leave understanding exactly how these scams work, why they're so effective, and what concrete steps they can take to protect themselves and the people they love. Live demonstrations make the threat visceral and comprehensible, and the tone is never alarmist — it's empowering.</p>
+        <br>
+        <p class="section-body">Delivered by Sam Stern, AI educator at Esalen Institute and workshop leader in human empowerment in the age of AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU'LL LEARN -->
+  <section class="learn-section">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p class="section-label reveal">What Participants Learn</p>
+      <h2 class="section-title reveal">Six things that change<br><em>how you see the world.</em></h2>
+      <div class="learn-grid">
+        <div class="learn-item reveal">
+          <span class="learn-number">01</span>
+          <h3 class="learn-title">How Voice Cloning Works</h3>
+          <p class="learn-body">A live demonstration of how a voice can be replicated from just seconds of audio — a voicemail, a social media clip, a birthday video.</p>
+        </div>
+        <div class="learn-item reveal">
+          <span class="learn-number">02</span>
+          <h3 class="learn-title">The Grandparent Scam</h3>
+          <p class="learn-body">A real video of a grandmother who received a call from her "daughter" in distress — and how the fraud was constructed.</p>
+        </div>
+        <div class="learn-item reveal">
+          <span class="learn-number">03</span>
+          <h3 class="learn-title">Deepfakes Explained</h3>
+          <p class="learn-body">How AI generates convincing video of real people saying things they never said — and what the telltale signs are.</p>
+        </div>
+        <div class="learn-item reveal">
+          <span class="learn-number">04</span>
+          <h3 class="learn-title">Why Seniors Are Targeted</h3>
+          <p class="learn-body">The behavioral and financial profile that makes older adults disproportionately valuable — and how to reframe that as information, not shame.</p>
+        </div>
+        <div class="learn-item reveal">
+          <span class="learn-number">05</span>
+          <h3 class="learn-title">The Family Code Word</h3>
+          <p class="learn-body">A simple, elegant defense against AI voice scams that any family can implement in minutes.</p>
+        </div>
+        <div class="learn-item reveal">
+          <span class="learn-number">06</span>
+          <h3 class="learn-title">What to Do If It Happens</h3>
+          <p class="learn-body">Reporting resources, emotional recovery, and why talking about it — not staying silent — is the most protective thing you can do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <div class="testimonial-section reveal">
+    <p class="testimonial-quote">"Humanity is entering a new era and we will be navigating relationships with AI together. Sam is a wonderful guide and I left his class feeling inspired."</p>
+    <p class="testimonial-attribution">— Erica Hartnick, Founder of Yoga Trade</p>
+  </div>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="book">
+    <div class="booking-grid">
+      <div class="reveal">
+        <p class="section-label">Book This Talk</p>
+        <h2 class="section-title">Bring it to your<br><em>community.</em></h2>
+        <div class="booking-details">
+          <div class="booking-row">
+            <span class="booking-label">Format</span>
+            <span class="booking-value">One-hour presentation</span>
+          </div>
+          <div class="booking-row">
+            <span class="booking-label">Audience</span>
+            <span class="booking-value">Adults 60+</span>
+          </div>
+          <div class="booking-row">
+            <span class="booking-label">Venue</span>
+            <span class="booking-value">In-person or virtual</span>
+          </div>
+          <div class="booking-row">
+            <span class="booking-label">A/V needs</span>
+            <span class="booking-value">Screen, projector, speaker</span>
+          </div>
+          <div class="booking-row">
+            <span class="booking-label">Ideal for</span>
+            <span class="booking-value">Senior centers, libraries, retirement communities, faith communities</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form-side reveal">
+        <p class="section-body">Sam is available to bring this talk to senior centers, libraries, retirement communities, and civic organizations throughout the region. The format is flexible — a single one-hour session, or as part of a broader AI literacy series.</p>
+        <br>
+        <p class="section-body" style="margin-bottom: 2.5rem;">To inquire about availability, pricing, and scheduling, reach out directly:</p>
+        <a href="mailto:sam.stern@esalen.org" class="contact-link">
+          sam.stern@esalen.org &rarr;
+        </a>
+        <br><br>
+        <a href="https://samstern.life" class="contact-link" style="color: var(--text-dim); border-color: rgba(245,242,236,0.15);">
+          samstern.life &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://samstern.life" class="footer-brand">Sam Stern | AI and Creativity</a>
+    <p class="footer-note">AI educator at Esalen Institute &mdash; Human Empowerment in the Age of AI</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
